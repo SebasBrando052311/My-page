@@ -1,10 +1,32 @@
-// Esta lista contiene toda la informacion que se mostrara en las tarjetas.
-// Para agregar otro personaje, crea un nuevo objeto con esta misma estructura.
+// Cada OC debe incluir estos campos para que su tarjeta pueda mostrarse.
+// Duplica la plantilla comentada para agregar mas personajes; no la dejes
+// dentro del array sin rellenar, porque se mostraria como una tarjeta vacia.
 const ocs = [
+  {
+    id: "01",
+    nombre: "Kyrin 🦇",
+    categoria: "My Hero Academia",
+    imagen: "../SamiImages/MhaOcs/KyrinSinMaquillar.webp",
+    genero: "Masculino",
+    nacionalidad: "Japones",
+    descripcion:
+      "Abandonado en un orfanato, Kyrin crecio solo debido a la negligencia que le daban ahi. Eventualmente, escapo del orfanato y fue resguardado en la casa de su ahora madre adoptiva, convirtiendose en villano junto a ella en un tiempo despues. En una mision fallida, Kyrin es atrapado por los estudiantes de la UA, al ver lo joven que era, deciden poner a prueba un programa de rehabilitacion, en el cual Kyrin participa e inicia a crecer como una mejor persona, dejando la villania e uniendose a 1A para ser un heroe.",
+  },
 
+  /*
+  Plantilla para agregar otro OC:
+  {
+    nombre: "Nombre del OC",
+    categoria: "Nombre del fandom",
+    imagen: "../SamiImages/carpeta/imagen.webp",
+    genero: "Genero",
+    nacionalidad: "Nacionalidad",
+    descripcion: "Descripcion general del OC.",
+  },
+  */
 ];
 
-// Buscamos el elemento <main> de Mha.html para insertar las tarjetas dentro.
+// Buscamos el elemento <main> de Multifandom.html para insertar las tarjetas.
 const main = document.querySelector("main");
 
 // Crea un elemento HTML, agrega texto y le asigna una clase CSS.
@@ -17,7 +39,6 @@ function createTextElement(tagName, text, className) {
 
 let sectionCounter = 0;
 
-// Crea una seccion que puede abrirse y cerrarse con su propio boton.
 function createCollapsibleSection(title, content) {
   const section = document.createElement("section");
   section.className = "oc-card__section";
@@ -77,19 +98,10 @@ function createOcCard(oc) {
       `Genero: ${oc.genero} | Nacionalidad: ${oc.nacionalidad}`,
       "oc-card__text",
     ),
-  );
-  ;
-
-  details.append(
     createCollapsibleSection(
-      `Quirk: ${oc.quirk.nombre}`,
-      createTextElement("p", oc.quirk.descripcion, "oc-card__text"),
+      "Descripcion general",
+      createTextElement("p", oc.descripcion, "oc-card__text"),
     ),
-    createCollapsibleSection(
-      "Historia",
-      createTextElement("p", oc.historia, "oc-card__text"),
-    ),
-    createCollapsibleSection("Curiosidades", curiosidades),
   );
 
   const toggleButton = document.createElement("button");
@@ -125,7 +137,7 @@ function createOcCard(oc) {
   content.append(details, toggleButton);
   card.append(image, content);
   return card;
-} 
+}
 
 // Repetimos el proceso para cada personaje de la lista.
 ocs.forEach((oc) => main.append(createOcCard(oc)));
